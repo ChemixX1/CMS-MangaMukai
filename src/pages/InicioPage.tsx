@@ -60,11 +60,11 @@ export function InicioPage() {
             <div className="inicio-card-header">
               <div className="inicio-card-heading">
                 <h2 id="inicio-readings-title" className="inicio-card-title">Resumen de registros web</h2>
-                <div className="inicio-reading-summary" title="Variación frente al período anterior"><AppIcon icon="fa6-solid:arrow-trend-up" className="size-3.5" />+{growth}<b>%</b></div>
+                <div className="inicio-card-stat" title="Variación frente al período anterior"><AppIcon icon="fa6-solid:arrow-trend-up" className="size-3.5" />+{growth}<b>%</b></div>
               </div>
               <PeriodSelect value={period} onChange={setPeriod} label="Período de registros" />
             </div>
-            <div className="inicio-legend"><span><i />Registros</span><span><i className="inicio-dot-muted" />Media móvil</span></div>
+            <div className="inicio-legend"><span><i />Cantidad</span><span><i className="inicio-dot-muted" />Media móvil</span></div>
             <RegistrationsChart key={period} period={period} />
           </section>
         </div>

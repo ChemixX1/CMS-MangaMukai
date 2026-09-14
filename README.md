@@ -115,7 +115,11 @@ datos de diseño en `src/features/inicio/demoData.ts`, pendientes de conectar a 
 portadas más vistas a todo el ancho, con el puesto dentro de cada una pegado a la esquina inferior izquierda
 (recortado a propósito, sin contenedor),
 combinando `GET /popular-women` y `/popular-men` (campo `totalViews`, acumulado histórico); el número escala con el
-ancho de la tarjeta (`cqw`) y cada portada enlaza a la ficha de la serie. Se renueva al volver a la ventana si pasaron más de 5 min.
+ancho de la tarjeta (`cqw`), cada portada enlaza a la ficha de la serie y junto al título se suma «+89K vistas».
+Al pie va el flujo de monetización (`MonetizationFlow.tsx`, datos de diseño en `DEMO_MONETIZATION`): bloque
+«Monetización» pegado al borde izquierdo de la tarjeta (margen negativo igual al relleno), nodo del rayo adosado
+con la misma altura y tres cintas curvas hacia Suscripciones (usuarios suscritos), Monedas (recargas) y Tienda
+(productos vendidos), sin importes; en tarjetas estrechas oculta las pastillas y el bloque del título. Se renueva al volver a la ventana si pasaron más de 5 min.
 `fetchLatestChapters` (`/latest-*`) queda disponible en `mangaApi.ts` aunque la tarjeta ya no lo muestra. La API no expone datos de cuentas ni vistas
 por capítulo (solo por serie), así que esos datos no aparecen hasta que WordPress publique un endpoint.
 

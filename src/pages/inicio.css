@@ -102,9 +102,10 @@
 .inicio-period-option svg { color: var(--inicio-accent); }
 
 .inicio-card-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
-.inicio-reading-summary { display: inline-flex; align-items: center; font: 400 11px/1 var(--font-label); color: var(--inicio-accent); }
-.inicio-reading-summary > svg { margin-right: 6px; }
-.inicio-reading-summary > b { margin-left: 1px; font: 600 11px/1 var(--font-sans); }
+/* Cifra destacada junto al título de una tarjeta (variación de registros, vistas acumuladas…). */
+.inicio-card-stat { display: inline-flex; align-items: center; font: 400 11px/1 var(--font-label); color: var(--inicio-accent); white-space: nowrap; }
+.inicio-card-stat > svg { margin-right: 6px; }
+.inicio-card-stat > b { margin-left: 1px; font: 600 11px/1 var(--font-sans); }
 .inicio-reading-chart { flex: 1 1 0px; min-height: 190px; position: relative; margin-top: 8px; border-radius: 4px; }
 .inicio-reading-chart > svg, .inicio-bar-chart > svg, .inicio-traffic-chart > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
 .inicio-grid-line { stroke: #fff; stroke-opacity: 0.05; stroke-width: 1; }
@@ -120,14 +121,22 @@
 /* Datos relevantes (ver useWebActivity.ts): las cinco portadas más vistas a todo el ancho, con el puesto
    dentro de cada una pegado a la esquina inferior izquierda (se recorta a propósito); escala con la tarjeta (cqw). */
 .inicio-activity { container-type: inline-size; }
-.inicio-top-covers { flex: 1; display: flex; align-items: flex-start; gap: 8px; list-style: none; margin: 0; padding: 12px 0 0; }
+.inicio-top-covers { display: flex; align-items: flex-start; gap: 8px; list-style: none; margin: 0; padding: 12px 0 0; }
+/* Flujo de monetización (MonetizationFlow.tsx) al pie de la tarjeta, bajo las portadas. */
+/* El margen negativo pega el bloque de «Monetización» al borde izquierdo de la tarjeta. */
+.inicio-flow { flex-shrink: 0; height: 122px; margin: auto 0 0 -18px; }
+.inicio-flow > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.inicio-flow-title { fill: #fff; font-family: var(--font-label); font-size: 9.5px; }
+.inicio-flow-label { fill: var(--inicio-accent); font-family: var(--font-label); font-size: 8px; }
+.inicio-flow-value { fill: #f4f4f5; font: 500 12px var(--font-numeric); }
+.inicio-flow-unit { fill: #a8a4b0; font: 400 8px var(--font-sans); }
 .inicio-top-covers > li { flex: 1 1 0; min-width: 0; max-width: 112px; }
 .inicio-top-covers a { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: #2f2f34; box-shadow: 0 4px 12px rgb(0 0 0 / 45%); }
 .inicio-top-covers a::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 70%)); }
 .inicio-top-rank { position: absolute; left: -3px; bottom: -8px; z-index: 1; font: 800 clamp(30px, 12.5cqw, 60px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 2px 6px rgb(0 0 0 / 75%); }
 .inicio-top-covers img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
 .inicio-top-covers a:hover img { transform: scale(1.04); }
-.inicio-activity-status { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 9px; color: #b7b7be; text-align: center; }
+.inicio-activity-status { flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 9px; color: #b7b7be; text-align: center; }
 .inicio-activity-status button { border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 5px 9px; background: rgb(255 255 255 / 6%); color: #fff; font: 500 9px var(--font-sans); cursor: pointer; }
 .inicio-activity-status button:hover { border-color: var(--inicio-accent); }
 .inicio-bar-chart, .inicio-traffic-chart { position: relative; flex: 1 1 0px; min-height: 150px; margin-top: 7px; }
@@ -149,6 +158,7 @@
   .inicio-banner-character { width: 52%; height: 238px; object-fit: cover; object-position: right; mask-image: linear-gradient(90deg, transparent, #000 18%); }
   .inicio-banner-brand { left: 4%; width: 58%; }
   .inicio-activity, .inicio-publications, .inicio-traffic { padding-left: 12px; padding-right: 12px; }
+  .inicio-flow { margin-left: -12px; }
   .inicio-card-title { font-size: 11px; }
 }
 
