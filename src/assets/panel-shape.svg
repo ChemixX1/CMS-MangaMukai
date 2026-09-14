@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="289" height="2086" viewBox="0 0 289 2086" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#514b73"/>
+      <stop offset="38%" stop-color="#494469"/>
+      <stop offset="100%" stop-color="#433e62"/>
+    </linearGradient>
+    <radialGradient id="softGlow" cx="22%" cy="17%" r="80%">
+      <stop offset="0%" stop-color="#7b72a4" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#5a547d" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#322f4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edgeGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a87cf" stop-opacity="0.20"/>
+      <stop offset="8%" stop-color="#6f6594" stop-opacity="0.08"/>
+      <stop offset="90%" stop-color="#29263f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#211f34" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="innerSoft" x="-10%" y="-4%" width="120%" height="108%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <clipPath id="shapeClip">
+      <path d="M283 0 L283 2086 C272 2048 253 2017 224 1991 C195 1965 158 1948 119 1927 C78 1905 43 1877 24 1842 C10 1816 5 1787 5 1747 L5 337 C5 298 15 266 38 241 C61 216 95 198 137 176 C178 154 218 134 245 104 C263 84 275 53 283 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Forma principal: lado derecho totalmente recto y esquinas derechas en ángulo -->
+  <path d="M283 0 L283 2086 C272 2048 253 2017 224 1991 C195 1965 158 1948 119 1927 C78 1905 43 1877 24 1842 C10 1816 5 1787 5 1747 L5 337 C5 298 15 266 38 241 C61 216 95 198 137 176 C178 154 218 134 245 104 C263 84 275 53 283 0 Z" fill="url(#base)"/>
+  <path d="M283 0 L283 2086 C272 2048 253 2017 224 1991 C195 1965 158 1948 119 1927 C78 1905 43 1877 24 1842 C10 1816 5 1787 5 1747 L5 337 C5 298 15 266 38 241 C61 216 95 198 137 176 C178 154 218 134 245 104 C263 84 275 53 283 0 Z" fill="url(#softGlow)"/>
+  <g clip-path="url(#shapeClip)" opacity="0.32" filter="url(#innerSoft)">
+    <rect x="-22" y="0" width="90" height="2086" fill="url(#edgeGlow)"/>
+  </g>
+</svg>

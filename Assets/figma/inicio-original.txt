@@ -1,0 +1,146 @@
+<div className="w-[1440px] h-[1025px] relative bg-black overflow-hidden">
+  <div className="w-[1440px] h-[1014px] left-0 top-0 absolute bg-radial-[at_6%_7%] from-fuchsia-900 to-fuchsia-900/0 to 69%" />
+  <div className="w-[1435px] h-[1017px] left-0 top-0 absolute bg-radial-[at_89%_20%] from-indigo-950/0 from 25% to-violet-950/0 to 84%" />
+  <div className="w-[1071px] h-[1168px] left-[359px] top-0 absolute bg-black" />
+  <div className="w-[1060px] h-[958px] left-[370px] top-[56px] absolute bg-neutral-800 rounded-2xl" />
+  <div className="w-80 h-12 left-[502px] top-[87px] absolute justify-start text-white text-5xl font-normal font-['Audiowide']">BIENVENIDO</div>
+  <div className="w-96 h-24 left-0 top-[867px] absolute bg-gradient-to-r from-purple-600/5 via-purple-600/5 via 81% to-purple-600/0" />
+  <div className="w-96 h-16 left-0 top-[962px] absolute bg-neutral-950 border-r border-neutral-500/20" />
+  <div className="w-[1081px] h-12 left-[359px] top-0 absolute bg-neutral-800" />
+  <div className="w-4 h-5 left-[1396px] top-[15px] absolute bg-white outline outline-2 outline-offset-[-1px] outline-white" />
+  <div className="size-1 left-[1402.75px] top-[21.85px] absolute bg-black outline outline-2 outline-offset-[-1px] outline-black" />
+  <div className="size-5 left-[1395.02px] top-[14.50px] absolute bg-zinc-500" />
+  <div className="w-36 h-4 left-[1196px] top-[15px] absolute text-right justify-start text-white text-base font-medium font-['Montserrat']">Hola! Jose Manuel</div>
+  <div className="size-8 left-[1159px] top-[7px] absolute bg-zinc-300 rounded-full" />
+  <div className="size-4 left-[139px] top-[599px] absolute overflow-hidden">
+    <div className="size-4 left-0 top-0 absolute bg-zinc-300" />
+  </div>
+  <div className="size-6 left-[121px] top-[163px] absolute bg-white/0 overflow-hidden">
+    <div className="size-5 left-[4.17px] top-[2px] absolute bg-zinc-300" />
+  </div>
+  <div className="w-5 h-6 left-[1354px] top-[11.85px] absolute bg-zinc-500" />
+  <div className="size-2.5 left-[1369.42px] top-[7px] absolute bg-red-600 rounded-full" />
+  <div className="w-96 h-24 left-0 top-[867px] absolute bg-gradient-to-r from-white/10 from 100% to-white/10" />
+  <div className="w-20 h-96 left-[9.51px] top-[9.40px] absolute bg-black" />
+  <div className="w-7 h-96 left-[1.38px] top-[9.40px] absolute bg-gradient-to-r from-slate-400/20 via-slate-500/10 via 8% to-gray-800/20" />
+  <div className="w-32 h-7 left-[109.59px] top-[26.23px] absolute justify-start text-white text-sm font-normal font-['Michroma']">Explora</div>
+  <div className="w-32 h-6 left-[153.83px] top-[163px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Mangas</div>
+  <div className="w-32 h-8 left-[153.83px] top-[224px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Capítulos</div>
+  <div className="w-32 h-8 left-[153.83px] top-[285px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Anuncios</div>
+  <div className="w-32 h-8 left-[153.83px] top-[348px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Monedas</div>
+  <div className="w-32 h-8 left-[153.83px] top-[411px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Suscripción</div>
+  <div className="w-32 h-8 left-[153.83px] top-[474px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Tienda</div>
+  <div className="w-32 h-8 left-[153.83px] top-[535px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Almanaque</div>
+  <div className="w-32 h-8 left-[153.83px] top-[596px] absolute justify-start text-zinc-300 text-base font-medium font-['Montserrat']">Mukai-Music</div>
+  <div className="w-60 h-0 left-[93px] top-[62.46px] absolute outline outline-[0.30px] outline-offset-[-0.15px] outline-white/40"></div>
+  <div className="size-6 left-[123.81px] top-[222px] absolute overflow-hidden">
+    <div className="size-5 left-[0.92px] top-[1.83px] absolute bg-zinc-300" />
+  </div>
+  <div className="size-6 left-[123.81px] top-[286px] absolute overflow-hidden">
+    <div className="size-5 left-[0.92px] top-[1.38px] absolute bg-zinc-300" />
+  </div>
+  <div className="size-6 left-[123.81px] top-[348px] absolute overflow-hidden">
+    <div className="w-5 h-3.5 left-[0.87px] top-[4.08px] absolute bg-zinc-300" />
+  </div>
+  <div className="size-6 left-[125.81px] top-[410px] absolute overflow-hidden">
+    <div className="w-3.5 h-5 left-[3.67px] top-[1.83px] absolute bg-zinc-300" />
+  </div>
+  <div className="size-6 left-[125.81px] top-[473px] absolute overflow-hidden">
+    <div className="w-4 h-2 left-[3.01px] top-[2.75px] absolute bg-zinc-300" />
+    <div className="w-3 h-2.5 left-[4.59px] top-[10.75px] absolute bg-zinc-300" />
+  </div>
+  <div className="size-5 left-[126.81px] top-[535px] absolute overflow-hidden">
+    <div className="w-0.5 h-[2.45px] left-[12.21px] top-[9.75px] absolute bg-zinc-300" />
+    <div className="w-4 h-3.5 left-[2.50px] top-[6.68px] absolute bg-zinc-300" />
+    <div className="w-2.5 h-[1.55px] left-[5.16px] top-[1.83px] absolute bg-zinc-300" />
+    <div className="w-3.5 h-0.5 left-[3.53px] top-[4.13px] absolute bg-zinc-300" />
+  </div>
+  <div className="w-24 h-[867px] left-0 top-0 absolute bg-gradient-to-b from-white/20 to-white/10" />
+  <div className="w-64 h-[867px] left-[93px] top-0 absolute bg-gradient-to-b from-white/10 to-white/5 border border-white/10" />
+  <img className="w-72 h-16 left-[43px] top-[883px] absolute" src="https://placehold.co/273x63" />
+  <div className="w-4 h-3 left-[130px] top-[543.46px] absolute bg-white" />
+  <div className="size-7 left-[249px] top-[1008px] absolute origin-top-left -rotate-180 overflow-hidden">
+    <div className="w-4 h-5 left-[5.25px] top-[3.50px] absolute bg-white" />
+  </div>
+  <div className="size-7 left-[121px] top-[980px] absolute overflow-hidden">
+    <div className="w-4 h-5 left-[5.25px] top-[3.50px] absolute bg-white" />
+  </div>
+  <div className="w-7 h-8 left-[268px] top-[978px] absolute overflow-hidden">
+    <div className="w-3 h-6 left-[1.81px] top-[3.88px] absolute bg-rose-50 rounded-xs" />
+    <div className="w-1.5 h-4 left-[18.13px] top-[5.81px] absolute outline outline-2 outline-offset-[-1px] outline-rose-50" />
+  </div>
+  <div className="w-6 h-7 left-[172px] top-[980px] absolute overflow-hidden">
+    <div className="w-6 h-7 left-0 top-0 absolute bg-white" />
+  </div>
+  <div className="size-7 left-[78px] top-[982px] absolute overflow-hidden">
+    <div className="w-7 h-6 left-0 top-[2.03px] absolute bg-white" />
+  </div>
+  <div className="w-20 h-[652px] left-[11px] top-[17px] absolute bg-radial-[at_57%_87%] from-black/25 to-black/25 to 79% outline outline-[0.50px] outline-offset-[-0.25px] outline-zinc-600/50" />
+  <div className="size-12 left-[27px] top-[135px] absolute bg-zinc-300 border-4 border-cyan-400" />
+  <div className="size-12 left-[27px] top-[226px] absolute bg-zinc-300 rounded-full" />
+  <div className="size-12 left-[27px] top-[317px] absolute bg-zinc-300 rounded-full" />
+  <div className="size-12 left-[27px] top-[499px] absolute bg-zinc-300 rounded-full" />
+  <div className="size-12 left-[27px] top-[408px] absolute bg-zinc-300 rounded-full" />
+  <div className="w-[685px] h-52 left-[387px] top-[167px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-72 h-80 left-[386px] top-[389px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-80 h-72 left-[387px] top-[720px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-80 h-72 left-[731px] top-[720px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-80 h-72 left-[1074px] top-[720px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-[726px] h-80 left-[681px] top-[389px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-80 h-52 left-[1078px] top-[167px] absolute bg-zinc-800 rounded-2xl border border-neutral-500/20" />
+  <div className="w-14 h-12 left-[1100px] top-[317px] absolute bg-radial from-white/10 to-white/0 rounded-md" />
+  <div className="size-12 left-[1160px] top-[317px] absolute bg-radial from-white/10 to-white/0 rounded-md" />
+  <img className="w-14 h-12 left-[1218px] top-[317px] absolute rounded-md" src="https://placehold.co/53x51" />
+  <div className="size-12 left-[1278px] top-[317px] absolute bg-radial from-white/10 to-white/0 rounded-md" />
+  <div className="size-12 left-[1337px] top-[317px] absolute bg-radial from-white/10 to-white/0 rounded-md" />
+  <img className="w-40 h-28 left-[1245px] top-[187px] absolute" src="https://placehold.co/159x106" />
+  <div className="w-52 h-6 left-[1100px] top-[182px] absolute justify-start text-white text-base font-normal font-['Michroma']">Ciudad de Lima</div>
+  <div className="w-44 h-4 left-[1100px] top-[208px] absolute justify-start text-zinc-400 text-base font-normal font-['Montserrat']">Parcialmente nublado</div>
+  <div className="w-6 h-3 left-[1114px] top-[319px] absolute justify-start text-zinc-400 text-[8px] font-normal font-['Montserrat']">Lunes</div>
+  <div className="w-10 h-3 left-[1166px] top-[319px] absolute text-center justify-start text-zinc-400 text-[8px] font-normal font-['Montserrat']">Martes</div>
+  <div className="w-10 h-3 left-[1225px] top-[319px] absolute text-center justify-start text-zinc-400 text-[8px] font-normal font-['Montserrat']">Miércoles</div>
+  <div className="w-10 h-3 left-[1284px] top-[319px] absolute text-center justify-start text-zinc-400 text-[8px] font-normal font-['Montserrat']">Jueves</div>
+  <div className="w-10 h-3 left-[1343px] top-[319px] absolute text-center justify-start text-zinc-400 text-[8px] font-normal font-['Montserrat']">Viernes</div>
+  <div className="w-12 h-16 left-[1100px] top-[238px] absolute justify-start text-white text-5xl font-extrabold font-['Montserrat']">21</div>
+  <div className="size-16 left-[1150px] top-[244px] absolute justify-start text-white text-2xl font-bold font-['Montserrat']">°C</div>
+  <div className="w-2 h-2.5 left-[1237px] top-[352px] absolute justify-start text-white text-[8px] font-extrabold font-['Montserrat']">21</div>
+  <div className="w-2 h-1.5 left-[1246px] top-[353px] absolute justify-start text-white text-[5px] font-bold font-['Montserrat']">°C</div>
+  <div className="w-2 h-2.5 left-[1178px] top-[352px] absolute justify-start text-white text-[8px] font-extrabold font-['Montserrat']">21</div>
+  <div className="w-2 h-1.5 left-[1187px] top-[353px] absolute justify-start text-white text-[5px] font-bold font-['Montserrat']">°C</div>
+  <div className="w-2 h-2.5 left-[1118px] top-[352px] absolute justify-start text-white text-[8px] font-extrabold font-['Montserrat']">21</div>
+  <div className="w-2 h-1.5 left-[1127px] top-[353px] absolute justify-start text-white text-[5px] font-bold font-['Montserrat']">°C</div>
+  <div className="w-2 h-2.5 left-[1296px] top-[352px] absolute justify-start text-white text-[8px] font-extrabold font-['Montserrat']">21</div>
+  <div className="w-2 h-1.5 left-[1305px] top-[353px] absolute justify-start text-white text-[5px] font-bold font-['Montserrat']">°C</div>
+  <div className="w-2 h-2.5 left-[1357px] top-[352px] absolute justify-start text-white text-[8px] font-extrabold font-['Montserrat']">21</div>
+  <div className="w-2 h-1.5 left-[1366px] top-[353px] absolute justify-start text-white text-[5px] font-bold font-['Montserrat']">°C</div>
+  <div className="w-72 h-0 left-[1100px] top-[305px] absolute outline outline-[0.20px] outline-offset-[-0.10px] outline-white"></div>
+  <div className="w-16 h-14 left-[417px] top-[85px] absolute overflow-hidden">
+    <div className="w-16 h-14 left-0 top-0 absolute bg-white" />
+  </div>
+  <div className="size-4 left-[1177px] top-[332px] absolute overflow-hidden">
+    <div className="size-3.5 left-[0.83px] top-[0.83px] absolute bg-yellow-400" />
+  </div>
+  <div className="size-4 left-[1117px] top-[332px] absolute overflow-hidden">
+    <div className="size-3.5 left-[0.83px] top-[0.83px] absolute bg-yellow-400" />
+  </div>
+  <div className="size-4 left-[1236px] top-[331px] absolute overflow-hidden">
+    <div className="w-4 h-2.5 left-[1.13px] top-[6.75px] absolute bg-zinc-100" />
+    <div className="w-3 h-2 left-[1.13px] top-[1.13px] absolute bg-yellow-500" />
+    <div className="size-1.5 left-[4.50px] top-[4.50px] absolute bg-yellow-500" />
+  </div>
+  <div className="size-4 left-[1295px] top-[331px] absolute overflow-hidden">
+    <div className="w-4 h-2.5 left-[1.13px] top-[6.75px] absolute bg-zinc-100" />
+    <div className="w-3 h-2 left-[1.13px] top-[1.13px] absolute bg-yellow-500" />
+    <div className="size-1.5 left-[4.50px] top-[4.50px] absolute bg-yellow-500" />
+  </div>
+  <div className="size-4 left-[1354px] top-[331px] absolute overflow-hidden">
+    <div className="w-4 h-2.5 left-[1.13px] top-[6.75px] absolute bg-zinc-100" />
+    <div className="w-3 h-2 left-[1.13px] top-[1.13px] absolute bg-yellow-500" />
+    <div className="size-1.5 left-[4.50px] top-[4.50px] absolute bg-yellow-500" />
+  </div>
+  <div className="w-56 h-10 left-[111px] top-[90px] absolute bg-zinc-500/40 rounded-sm" />
+  <div className="w-32 h-6 left-[153.83px] top-[101px] absolute justify-start text-white text-base font-medium font-['Montserrat']">Inicio</div>
+  <div className="size-6 left-[120.81px] top-[99px] absolute overflow-hidden">
+    <div className="w-6 h-5 left-0 top-[1.38px] absolute bg-white" />
+  </div>
+</div>

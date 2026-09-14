@@ -1,0 +1,151 @@
+/* Medidas del original: panel x=370, y=56; filas y=167, 389 y 720.
+   AppShell aporta los 360px de navegación y los 48px de barra superior. */
+.inicio-page {
+  /* Acento morado afín al panel lateral (glow fuchsia-900) y a los anillos del catálogo. */
+  --inicio-accent: #c77be3;
+  --inicio-accent-mid: #a353bd;
+  --inicio-accent-muted: #6f3f86;
+  --inicio-accent-light: #e5c3f5;
+  --inicio-accent-track: #3a2d43;
+  padding: 8px 10px 11px;
+  container-type: inline-size;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El panel llega hasta abajo (alineado con el reproductor) y la fila inferior absorbe el alto sobrante. */
+.inicio-surface {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 958px;
+  padding: 0 16px 6px;
+  border-radius: 16px;
+  background: #262626;
+}
+
+.inicio-heading { height: 111px; flex-shrink: 0; display: flex; align-items: center; padding: 0 30px; }
+.inicio-heading-title { display: flex; align-items: center; gap: 18px; }
+.inicio-home-icon { width: 40px; height: 35px; }
+.inicio-heading h1 { margin: 0; font-family: var(--font-display); font-size: 36px; font-weight: 400; line-height: 1; }
+.inicio-top-row { display: grid; grid-template-columns: minmax(0, 685fr) minmax(0, 329fr); gap: 6px; }
+.inicio-middle-row { display: grid; grid-template-columns: minmax(0, 288fr) minmax(0, 726fr); gap: 6px; margin-top: 14px; }
+.inicio-bottom-row { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+.inicio-card { min-width: 0; overflow: hidden; border: 1px solid rgb(115 115 115 / 20%); border-radius: 16px; background: #2b2b2b; }
+.inicio-card-title { margin: 0; color: #f4f4f5; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.inicio-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inicio-welcome, .inicio-weather { height: 208px; position: relative; }
+.inicio-welcome-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.inicio-welcome-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #2b2b2b 0%, rgb(43 43 43 / 92%) 32%, rgb(43 43 43 / 20%) 76%, rgb(43 43 43 / 10%)); }
+.inicio-welcome-content { position: relative; z-index: 1; padding: 23px 28px; }
+.inicio-greeting { margin: 0 0 14px; color: #dedee4; font-size: 11px; }
+.inicio-greeting span { color: var(--inicio-accent); margin-left: 4px; }
+.inicio-welcome h2 { margin: 0; font-size: 27px; font-weight: 600; line-height: 1.2; letter-spacing: -0.8px; }
+.inicio-welcome h2 + p { margin: 9px 0 10px; color: #b9b9c2; font-size: 10px; }
+.inicio-catalog-link { display: inline-flex; gap: 8px; align-items: center; font-size: 10px; font-weight: 500; color: var(--inicio-accent); }
+.inicio-catalog-link:hover, .inicio-text-link:hover { color: var(--inicio-accent-light); }
+
+/* Clima real de Lima (MET Norway, ver electron/weather.ts). */
+.inicio-weather { padding: 12px 20px 9px; }
+.inicio-weather h2 { position: relative; z-index: 1; margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 400; white-space: nowrap; }
+.inicio-weather-description { position: relative; z-index: 1; margin: 5px 0 0; color: #a1a1aa; font-size: 12px; }
+.inicio-temperature { position: relative; z-index: 1; margin-top: 17px; display: flex; align-items: flex-start; font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -2px; }
+.inicio-temperature > span { margin: 7px 0 0 3px; font-size: 24px; letter-spacing: 0; }
+.inicio-weather-art { position: absolute; right: 8px; top: 16px; width: 150px; height: 112px; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 18%)); }
+.inicio-weather-pending { display: flex; align-items: center; justify-content: center; font-size: 60px; line-height: 1; color: rgb(255 255 255 / 8%); filter: none; }
+.inicio-forecast, .inicio-weather-status { position: absolute; bottom: 9px; left: 20px; right: 20px; border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 10px; }
+.inicio-forecast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.inicio-forecast-day { display: flex; flex-direction: column; align-items: center; height: 51px; border-radius: 6px; background: radial-gradient(ellipse at top, rgb(255 255 255 / 8%), transparent); }
+.inicio-forecast-day > span { margin-top: 2px; color: #b7b7be; font-size: 8px; text-transform: capitalize; }
+.inicio-forecast-day > svg { height: 22px; width: 29px; }
+.inicio-forecast-day > strong { font-size: 9px; font-weight: 800; line-height: 1; }
+.inicio-forecast-day small { margin-left: 1px; font-size: 6px; font-weight: 700; }
+.inicio-weather-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 61px; box-sizing: border-box; font-size: 9px; color: #b7b7be; }
+.inicio-weather-status button { border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 5px 9px; background: rgb(255 255 255 / 6%); color: #fff; font: 500 9px var(--font-sans); cursor: pointer; }
+.inicio-weather-status button:hover { border-color: var(--inicio-accent); }
+
+.inicio-catalog, .inicio-readings { height: 320px; padding: 20px; }
+.inicio-rings { display: block; width: 100%; height: 234px; }
+.inicio-ring-total { fill: white; font-family: var(--font-numeric); font-size: 34px; font-weight: 500; }
+.inicio-svg-label { fill: #a1a1aa; font-family: var(--font-sans); font-size: 9px; }
+.inicio-svg-label-bright { fill: #e4e4e7; font-size: 10px; }
+.inicio-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 8px; font-size: 9px; color: #b7b7bf; }
+.inicio-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.inicio-legend i { width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: var(--inicio-accent); }
+.inicio-legend .inicio-dot-muted { background: var(--inicio-accent-muted); }
+.inicio-catalog-legend { justify-content: center; gap: 13px; margin-top: 2px; }
+
+/* Selector Semanal/Mensual propio: sustituye el menú nativo de Windows (ver PeriodSelect.tsx). */
+.inicio-period { position: relative; flex-shrink: 0; }
+.inicio-period-trigger { display: inline-flex; align-items: center; gap: 10px; min-width: 90px; border: 1px solid rgb(255 255 255 / 8%); border-radius: 7px; padding: 8px 10px 8px 12px; background: linear-gradient(135deg, #343737, #2b2c2e); color: #d4d4d8; font: 500 10px var(--font-sans); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.inicio-period-trigger:hover, .inicio-period-trigger[aria-expanded="true"] { border-color: rgb(199 123 227 / 45%); color: #fff; }
+.inicio-period-chevron { margin-left: auto; width: 8px; height: 8px; color: #8e8e96; transition: transform 0.15s; }
+.inicio-period-chevron.is-open { transform: rotate(180deg); }
+.inicio-period-options { position: absolute; top: calc(100% + 6px); right: 0; z-index: 5; min-width: 100%; padding: 4px; border: 1px solid rgb(255 255 255 / 8%); border-radius: 9px; background: #2e2e33; box-shadow: 0 10px 24px rgb(0 0 0 / 35%); }
+.inicio-period-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 9px; border-radius: 6px; color: #c9c9d0; font-size: 10px; cursor: pointer; white-space: nowrap; }
+.inicio-period-option.is-active { background: rgb(199 123 227 / 16%); color: #fff; }
+.inicio-period-option[aria-selected="true"] { color: var(--inicio-accent-light); }
+.inicio-period-option svg { color: var(--inicio-accent); }
+
+.inicio-reading-summary { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.inicio-reading-summary > strong { font-family: var(--font-numeric); font-size: 24px; font-weight: 500; line-height: 1; }
+.inicio-reading-summary > span { display: flex; align-items: center; gap: 6px; font-size: 9px; color: var(--inicio-accent); }
+.inicio-reading-chart { position: relative; height: 190px; margin-top: 10px; border-radius: 4px; }
+.inicio-reading-chart > svg, .inicio-bar-chart > svg, .inicio-traffic-chart > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.inicio-grid-line { stroke: #fff; stroke-opacity: 0.05; stroke-width: 1; }
+.inicio-chart-tooltip { position: absolute; display: flex; flex-direction: column; gap: 4px; transform: translateX(-50%); padding: 10px 12px; border: 1px solid rgb(199 123 227 / 18%); border-radius: 8px; background: rgb(44 39 49 / 96%); box-shadow: 0 5px 15px rgb(0 0 0 / 16%); pointer-events: none; white-space: nowrap; }
+.inicio-chart-tooltip strong { font-family: var(--font-numeric); font-size: 17px; line-height: 1; font-weight: 500; }
+.inicio-chart-tooltip span { color: #c4b8cc; font-size: 8px; }
+.inicio-activity, .inicio-publications, .inicio-traffic { min-height: 288px; display: flex; flex-direction: column; padding: 20px 18px 14px; }
+.inicio-card-header, .inicio-small-stat { flex-shrink: 0; }
+.inicio-text-link { display: inline-flex; align-items: center; gap: 4px; color: var(--inicio-accent); white-space: nowrap; font-size: 8px; }
+.inicio-activity-list { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 11px 0 0; padding: 0; }
+.inicio-activity-list > li { flex: 1; display: flex; gap: 9px; align-items: center; min-height: 52px; border-bottom: 1px solid rgb(255 255 255 / 5%); }
+.inicio-activity-list > li:last-child { border-bottom: 0; }
+.inicio-activity-icon { width: 31px; height: 31px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.inicio-activity-icon-violet { background: #3b2f58; color: #c1a8f4; }
+.inicio-activity-icon-purple { background: #48374f; color: #d2abe5; }
+.inicio-activity-icon-amber { background: #51472e; color: #efd38f; }
+.inicio-activity-icon-blue { background: #313e54; color: #a6c5f3; }
+.inicio-activity-list h3 { margin: 0; font-size: 9px; font-weight: 600; }
+.inicio-activity-list p { margin: 4px 0 0; font-size: 8px; color: #a1a1aa; }
+.inicio-activity-time { margin-left: auto; flex-shrink: 0; font-size: 7px; color: #a1a1aa; }
+/* Cifra junto al título; si no cabe en la línea (ventanas estrechas) baja debajo de él. */
+.inicio-card-header-stat { flex-wrap: wrap; row-gap: 4px; }
+.inicio-small-stat { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.inicio-small-stat > strong { font: 22px/1 var(--font-numeric); }
+.inicio-small-stat > span { color: #a1a1aa; font-size: 8px; }
+.inicio-bar-chart, .inicio-traffic-chart { flex: 1; min-height: 184px; margin-top: 7px; }
+.inicio-page :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--inicio-accent); outline-offset: 4px; }
+
+/* La ventana de escritorio admite desde 1200px. Se conserva el orden del diseño
+   y se reajustan las tarjetas cuando el espacio central es menor de 960px. */
+@container (max-width: 960px) {
+  .inicio-heading { padding: 0 14px; }
+  .inicio-heading-title { gap: 14px; }
+  .inicio-heading h1 { font-size: 31px; }
+  .inicio-home-icon { width: 34px; height: 30px; }
+  .inicio-top-row { grid-template-columns: minmax(0, 1fr) 320px; }
+  .inicio-middle-row { grid-template-columns: 250px minmax(0, 1fr); }
+  .inicio-welcome-content { padding: 20px; }
+  .inicio-welcome h2 { font-size: 23px; }
+  .inicio-welcome h2 + p { max-width: 230px; line-height: 1.5; }
+  .inicio-activity, .inicio-publications, .inicio-traffic { padding-left: 12px; padding-right: 12px; }
+  .inicio-card-title { font-size: 11px; }
+  .inicio-activity-list > li { display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 2px 7px; padding: 5px 0; }
+  .inicio-activity-icon { grid-row: span 2; }
+  .inicio-activity-time { grid-column: 2; margin-left: 0; }
+  .inicio-activity-list { margin-top: 4px; }
+}
+
+@container (max-width: 740px) {
+  .inicio-heading { height: auto; min-height: 111px; padding-block: 20px; }
+  .inicio-heading h1 { font-size: 26px; }
+  .inicio-top-row, .inicio-middle-row, .inicio-bottom-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .inicio-welcome h2 { font-size: 27px; }
+  .inicio-catalog-legend { margin-top: 2px; }
+  .inicio-card-title { font-size: 13px; }
+  .inicio-activity-list > li { display: flex; flex-wrap: nowrap; min-height: 52px; }
+  .inicio-activity-time { flex-basis: auto; margin-left: auto; }
+}
