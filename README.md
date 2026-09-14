@@ -123,6 +123,13 @@ con la misma altura y tres cintas curvas hacia Suscripciones (usuarios suscritos
 `fetchLatestChapters` (`/latest-*`) queda disponible en `mangaApi.ts` aunque la tarjeta ya no lo muestra. La API no expone datos de cuentas ni vistas
 por capítulo (solo por serie), así que esos datos no aparecen hasta que WordPress publique un endpoint.
 
+Al entrar a Inicio todo se anima (`inicio.css`, bloque «Animaciones de entrada»): las tarjetas suben en cascada,
+los anillos de Biblioteca giran y se trazan uno tras otro, las líneas de Registros/Tráfico y las cintas de
+Monetización se dibujan (`pathLength="1"` + `stroke-dashoffset`), las columnas crecen y las portadas aparecen
+escalonadas (`--i`). Se repite en cada visita porque la ruta vuelve a montar los componentes, y se desactiva con
+`prefers-reduced-motion`. Para revisarla en captura: `CMS_EVAL` con `document.getAnimations()` pausadas en un
+`currentTime` concreto.
+
 El clima de Lima es real: `electron/weather.ts` consulta MET Norway (Locationforecast 2.0, CC BY 4.0)
 desde el proceso principal con `User-Agent` propio, `If-Modified-Since` y caché según `Expires`, y lo expone
 al renderer como `window.cms.limaWeather()`. `useLimaWeather.ts` refresca cada 15 min, al volver la ventana

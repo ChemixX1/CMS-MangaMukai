@@ -86,7 +86,7 @@
 .inicio-legend .inicio-dot-muted { background: var(--inicio-accent-muted); }
 .inicio-readings .inicio-legend { gap: 16px; font-size: 11px; color: #d4d4d8; }
 .inicio-readings .inicio-legend i { width: 6px; height: 6px; }
-.inicio-catalog-legend { justify-content: center; gap: 16px; margin-top: 2px; font-size: 11px; color: #d4d4d8; }
+.inicio-catalog-legend { justify-content: center; gap: 16px; margin-top: 2px; font-family: var(--font-label); font-size: 10px; color: #d4d4d8; }
 .inicio-catalog-legend i { width: 6px; height: 6px; }
 
 /* Selector Semanal/Mensual propio: sustituye el menú nativo de Windows (ver PeriodSelect.tsx). */
@@ -112,8 +112,8 @@
 .inicio-chart-tooltip { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 5px; transform: translateX(-50%); padding: 9px 12px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 8px; background: rgb(62 61 67 / 96%); box-shadow: 0 5px 15px rgb(0 0 0 / 22%); pointer-events: none; white-space: nowrap; }
 .inicio-chart-tooltip strong { color: #fff; font-family: var(--font-numeric); font-size: 14px; line-height: 1; font-weight: 500; }
 .inicio-chart-tooltip span { color: #fff; font: 400 8px var(--font-sans); }
-/* Puntos de registros y media móvil parpadeando en oleada. */
-.inicio-chart-dot { animation: inicio-blink 1.6s ease-in-out infinite; }
+/* Puntos de registros y media móvil: aparecen tras trazarse la línea y parpadean en oleada. */
+.inicio-chart-dot { animation: inicio-fade 0.4s ease-out both, inicio-blink 1.6s ease-in-out infinite; }
 @keyframes inicio-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
 .inicio-activity, .inicio-publications, .inicio-traffic { min-height: 256px; display: flex; flex-direction: column; padding: 16px 18px 12px; }
 .inicio-card-header { flex-shrink: 0; }
@@ -135,14 +135,44 @@
 .inicio-top-covers a::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 70%)); }
 .inicio-top-rank { position: absolute; left: -3px; bottom: -8px; z-index: 1; font: 800 clamp(30px, 12.5cqw, 60px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 2px 6px rgb(0 0 0 / 75%); }
 .inicio-top-covers img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+/* Huecos invisibles mientras cargan las portadas: solo reservan el tamaño para que nada se mueva al llegar. */
+.inicio-top-skeleton { display: block; width: 100%; aspect-ratio: 3 / 4; }
 .inicio-top-covers a:hover img { transform: scale(1.04); }
-.inicio-activity-status { flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 9px; color: #b7b7be; text-align: center; }
+.inicio-activity-status { min-height: 96px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 9px; color: #b7b7be; text-align: center; }
 .inicio-activity-status button { border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 5px 9px; background: rgb(255 255 255 / 6%); color: #fff; font: 500 9px var(--font-sans); cursor: pointer; }
 .inicio-activity-status button:hover { border-color: var(--inicio-accent); }
 .inicio-bar-chart, .inicio-traffic-chart { position: relative; flex: 1 1 0px; min-height: 150px; margin-top: 7px; }
 .inicio-publications-plot { border-radius: 6px; }
 .inicio-publication-value { font: 500 12px var(--font-numeric); }
 .inicio-page :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--inicio-accent); outline-offset: 4px; }
+
+/* Animaciones de entrada: se repiten cada vez que se abre Inicio porque los componentes se montan de nuevo.
+   `--i` escalona elementos hermanos; el trazado de líneas exige pathLength="1" en el <path>. */
+@keyframes inicio-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes inicio-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes inicio-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes inicio-draw { to { stroke-dashoffset: 0; } }
+@keyframes inicio-ring-spin { from { transform: rotate(-300deg); } to { transform: rotate(-90deg); } }
+@keyframes inicio-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.inicio-heading-title, .inicio-card { animation: inicio-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.inicio-top-row > :nth-child(2) { animation-delay: 0.06s; }
+.inicio-middle-row > :nth-child(1) { animation-delay: 0.12s; }
+.inicio-middle-row > :nth-child(2) { animation-delay: 0.18s; }
+.inicio-bottom-row > :nth-child(1) { animation-delay: 0.24s; }
+.inicio-bottom-row > :nth-child(2) { animation-delay: 0.3s; }
+.inicio-bottom-row > :nth-child(3) { animation-delay: 0.36s; }
+.inicio-ring-group { transform-box: view-box; transform-origin: 120px 112px; animation: inicio-ring-spin 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.25s + var(--i) * 0.15s); }
+.inicio-ring-arc { animation: inicio-draw 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.25s + var(--i) * 0.15s); }
+.inicio-rings text { transform-box: fill-box; transform-origin: center; animation: inicio-pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both; }
+.inicio-draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: inicio-draw 1.3s cubic-bezier(0.3, 0.6, 0.2, 1) both; animation-delay: calc(0.3s + var(--i, 0) * 0.15s); }
+.inicio-enter-fade { animation: inicio-fade 0.5s ease-out both; animation-delay: calc(0.9s + var(--i, 0) * 0.08s); }
+.inicio-bar-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: inicio-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.35s + var(--i) * 0.08s); }
+.inicio-top-covers > li { animation: inicio-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.4s + var(--i) * 0.08s); }
+.inicio-chart-tooltip { animation: inicio-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s both; }
+.inicio-flow rect, .inicio-flow text { animation: inicio-fade 0.5s ease-out 0.5s both; }
+@media (prefers-reduced-motion: reduce) {
+  .inicio-page *, .inicio-page *::before, .inicio-page *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
 
 /* La ventana de escritorio admite desde 1200px. Se conserva el orden del diseño
    y se reajustan las tarjetas cuando el espacio central es menor de 960px. */

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { numberFormat } from './demoData'
 import { MonetizationFlow } from './MonetizationFlow'
@@ -22,10 +23,15 @@ export function RecentActivity() {
           {top.length > 0 && <div className="inicio-card-stat" title={`${numberFormat.format(totalViews)} vistas acumuladas de estas ${top.length} series`}>+{compactViews(totalViews)} vistas</div>}
         </div>
       </div>
-      {top.length ? (
+      {loading && !top.length ? (
+        // Mientras carga, cinco huecos del mismo tamaño que las portadas para que nada se mueva al llegar los datos.
+        <ol className="inicio-top-covers" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => <li key={index} style={{ '--i': index } as CSSProperties}><span className="inicio-top-skeleton" /></li>)}
+        </ol>
+      ) : top.length ? (
         <ol className="inicio-top-covers" aria-label="Las cinco series más vistas">
           {top.map((series, index) => (
-            <li key={series.id}>
+            <li key={series.id} style={{ '--i': index } as CSSProperties}>
               <Link to={`/mangas/${series.id}`} title={`${series.title} · ${numberFormat.format(series.views)} vistas`}>
                 <img src={series.cover} alt={series.title} loading="lazy" />
                 <span className="inicio-top-rank" aria-hidden="true">{index + 1}</span>
@@ -35,8 +41,8 @@ export function RecentActivity() {
         </ol>
       ) : (
         <div className="inicio-activity-status" role="status">
-          <span>{loading ? 'Consultando mangamukai.com…' : error ?? 'Sin datos por ahora'}</span>
-          {!loading && <button type="button" onClick={refresh}>Reintentar</button>}
+          <span>{error ?? 'Sin datos por ahora'}</span>
+          <button type="button" onClick={refresh}>Reintentar</button>
         </div>
       )}
       <MonetizationFlow />

@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 import { DEMO_MONETIZATION, numberFormat } from './demoData'
 import { useElementSize } from './useElementSize'
 
@@ -39,8 +39,8 @@ export function MonetizationFlow() {
             const path = `M ${x0} ${midY} C ${mid} ${midY}, ${mid} ${row.y}, ${ribbonEnd} ${row.y}`
             return (
               <g key={row.label}>
-                <path d={path} fill="none" stroke="#35353b" strokeWidth="10" strokeLinecap="round" />
-                <path d={path} fill="none" stroke={`url(#${id}-ribbon)`} strokeWidth="3.5" strokeLinecap="round" opacity="0.95" />
+                <path d={path} fill="none" stroke="#35353b" strokeWidth="10" strokeLinecap="round" pathLength="1" className="inicio-draw-line" style={{ '--i': 0 } as CSSProperties} />
+                <path d={path} fill="none" stroke={`url(#${id}-ribbon)`} strokeWidth="3.5" strokeLinecap="round" opacity="0.95" pathLength="1" className="inicio-draw-line" style={{ '--i': 1 } as CSSProperties} />
                 <text x={labelsX} y={row.y - 5} className="inicio-flow-label">{row.label.toUpperCase()}</text>
                 <text x={labelsX} y={row.y + 11} className="inicio-flow-value">{numberFormat.format(row.count)} <tspan className="inicio-flow-unit">{row.unit}</tspan></text>
               </g>

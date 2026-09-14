@@ -1,8 +1,11 @@
-import { useId, useState } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import { DEMO_CATALOG, DEMO_PUBLICATIONS, DEMO_REGISTRATIONS, DEMO_TRAFFIC, monthLabel, movingAverage, numberFormat, PUBLICATIONS_SCALE, weekDayLabel, type RegistrationPeriod } from './demoData'
 import { useElementSize } from './useElementSize'
 
 type Point = { x: number; y: number }
+
+/** Índice de escalonado para las animaciones de entrada (`--i` en inicio.css). */
+const stagger = (index: number) => ({ '--i': index }) as CSSProperties
 
 /** Curva que pasa por los puntos de la serie, sin dependencia gráfica externa; a mayor `tension`, giros más marcados. */
 function smoothPath(points: Point[], tension = 6) {
@@ -23,9 +26,9 @@ export function CatalogRings() {
         const radius = 94 - index * 13
         // Los tres arcos comparan formatos con una misma escala de 800 series.
         return (
-          <g key={item.label} fill="none" strokeWidth="8" transform="rotate(-90 120 112)">
+          <g key={item.label} fill="none" strokeWidth="8" className="inicio-ring-group" style={stagger(index)}>
             <circle cx="120" cy="112" r={radius} stroke={item.color} opacity="0.1" />
-            <circle cx="120" cy="112" r={radius} stroke={item.color} pathLength="100" strokeDasharray={`${item.count / 800 * 100} 100`} strokeLinecap="round" />
+            <circle cx="120" cy="112" r={radius} stroke={item.color} pathLength="100" strokeDasharray={`${item.count / 800 * 100} 200`} strokeDashoffset={item.count / 800 * 100} strokeLinecap="round" className="inicio-ring-arc" />
           </g>
         )
       })}
@@ -142,12 +145,12 @@ function IntervalChart({ groups, slots, values, max, ticks, unit, dateLabel, cla
               const y = scaleY(tick)
               return <g key={tick}><line x1={left} x2={right} y1={y} y2={y} className="inicio-grid-line" /><text x="0" y={y + 4} className="inicio-svg-tick">{numberFormat.format(tick)}</text></g>
             })}
-            {area && <path d={`${path} L ${right} ${bottom} L ${left} ${bottom} Z`} fill={`url(#${id}-area)`} />}
+            {area && <path d={`${path} L ${right} ${bottom} L ${left} ${bottom} Z`} fill={`url(#${id}-area)`} className="inicio-enter-fade" />}
             <rect x={point.x - highlight / 2} y={point.y} width={highlight} height={bottom - point.y} rx="5" fill={`url(#${id}-highlight)`} />
-            {average && <path d={smoothPath(averagePoints, 10)} fill="none" stroke="var(--inicio-accent-muted)" strokeWidth="1.8" />}
-            <path d={path} fill="none" stroke="var(--inicio-accent)" strokeWidth="2" />
-            {pulse && averagePoints.map((item, index) => <circle key={`a${index}`} cx={item.x} cy={item.y} r="2.2" fill="var(--inicio-accent-muted)" className="inicio-chart-dot" style={{ animationDelay: `${index * 0.12}s` }} />)}
-            {pulse && points.map((item, index) => <circle key={`p${index}`} cx={item.x} cy={item.y} r="2.4" fill="var(--inicio-accent-light)" className="inicio-chart-dot" style={{ animationDelay: `${index * 0.12}s` }} />)}
+            {average && <path d={smoothPath(averagePoints, 10)} fill="none" stroke="var(--inicio-accent-muted)" strokeWidth="1.8" pathLength="1" className="inicio-draw-line" style={stagger(1)} />}
+            <path d={path} fill="none" stroke="var(--inicio-accent)" strokeWidth="2" pathLength="1" className="inicio-draw-line" style={stagger(0)} />
+            {pulse && averagePoints.map((item, index) => <circle key={`a${index}`} cx={item.x} cy={item.y} r="2.2" fill="var(--inicio-accent-muted)" className="inicio-chart-dot" style={{ animationDelay: `1.2s, ${1.2 + index * 0.12}s` }} />)}
+            {pulse && points.map((item, index) => <circle key={`p${index}`} cx={item.x} cy={item.y} r="2.4" fill="var(--inicio-accent-light)" className="inicio-chart-dot" style={{ animationDelay: `1.2s, ${1.2 + index * 0.12}s` }} />)}
             <circle cx={point.x} cy={point.y} r="4" fill="#19191c" stroke="var(--inicio-accent-light)" strokeWidth="1.5" />
             {groups.map((label, group) => (
               <text key={label} x={centerOf(group)} y={height - 5} textAnchor="middle" className="inicio-svg-axis">{label}</text>
@@ -229,14 +232,14 @@ export function PublicationsChart() {
               <g key={item.label}>
                 <title>{item.label}: {item.count} capítulos</title>
                 <rect x={point.x - barWidth / 2} y={top} width={barWidth} height={bottom - top} rx="6" fill="#b17add" fillOpacity=".045" />
-                <rect x={point.x - barWidth / 2} y={point.y} width={barWidth} height={bottom - point.y} rx="6" fill={`url(#${id}-${active === index ? 'selected' : 'column'})`} />
-                <text x={point.x} y={point.y - 13} textAnchor="middle" className="inicio-publication-value" fill={active === index ? '#f3dfff' : '#c6a1df'}>{item.count}</text>
+                <rect x={point.x - barWidth / 2} y={point.y} width={barWidth} height={bottom - point.y} rx="6" fill={`url(#${id}-${active === index ? 'selected' : 'column'})`} className="inicio-bar-grow" style={stagger(index)} />
+                <text x={point.x} y={point.y - 13} textAnchor="middle" className="inicio-publication-value inicio-enter-fade" fill={active === index ? '#f3dfff' : '#c6a1df'} style={stagger(index)}>{item.count}</text>
                 <text x={point.x} y={height - 7} textAnchor="middle" className="inicio-svg-axis">{item.label}</text>
               </g>
             )
           })}
-          <path d={path} fill="none" stroke="#dab1f5" strokeWidth="1.8" />
-          {points.map((point, index) => <g key={index}><circle cx={point.x} cy={point.y} r={active === index ? 7 : 4} fill="#d5a2f5" fillOpacity={active === index ? '.2' : '.1'} /><circle cx={point.x} cy={point.y} r="2.7" fill="#19191c" stroke="#e9caff" strokeWidth="1.5" /><rect x={point.x - slot / 2} y="0" width={slot} height={height} fill="transparent" onPointerEnter={() => setActive(index)} onPointerDown={() => setActive(index)} /></g>)}
+          <path d={path} fill="none" stroke="#dab1f5" strokeWidth="1.8" pathLength="1" className="inicio-draw-line" style={stagger(2)} />
+          {points.map((point, index) => <g key={index} className="inicio-enter-fade" style={stagger(index)}><circle cx={point.x} cy={point.y} r={active === index ? 7 : 4} fill="#d5a2f5" fillOpacity={active === index ? '.2' : '.1'} /><circle cx={point.x} cy={point.y} r="2.7" fill="#19191c" stroke="#e9caff" strokeWidth="1.5" /><rect x={point.x - slot / 2} y="0" width={slot} height={height} fill="transparent" onPointerEnter={() => setActive(index)} onPointerDown={() => setActive(index)} /></g>)}
         </svg>
       )}
     </div>
