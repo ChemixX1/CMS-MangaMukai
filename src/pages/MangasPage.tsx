@@ -68,7 +68,7 @@ export function MangasPage() {
   return (
     <div className="relative flex flex-1 flex-col">
       {/* Hero detrás del encabezado de la página (sube por detrás de la barra superior) */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-12 h-[609px] overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 h-[657px] overflow-hidden">
         <img src={heroImg} alt="" className="size-full object-cover object-top" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black" />
       </div>
@@ -146,7 +146,7 @@ export function MangasPage() {
               </div>
             ) : error ? (
               <div className="flex flex-col items-center gap-4 py-24 text-center">
-                <p className="text-sm text-zinc-300">No se pudo cargar el catálogo.</p>
+                <p className="text-sm text-zinc-300">No se pudo cargar la biblioteca.</p>
                 <p className="text-xs text-zinc-500">{error}</p>
                 <button
                   type="button"

@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AppIcon } from '@/components/AppIcon'
-import type { ReadingPeriod } from './demoData'
+import type { RegistrationPeriod } from './demoData'
 
 const OPTIONS = [{ value: 'week', label: 'Semanal' }, { value: 'month', label: 'Mensual' }] as const
 
-export function PeriodSelect({ value, onChange }: { value: ReadingPeriod; onChange: (value: ReadingPeriod) => void }) {
+export function PeriodSelect({ value, onChange, label = 'Período' }: { value: RegistrationPeriod; onChange: (value: RegistrationPeriod) => void; label?: string }) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -27,7 +27,7 @@ export function PeriodSelect({ value, onChange }: { value: ReadingPeriod; onChan
         ref={trigger}
         type="button"
         role="combobox"
-        aria-label="Período de lecturas"
+        aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -51,7 +51,7 @@ export function PeriodSelect({ value, onChange }: { value: ReadingPeriod; onChan
         {OPTIONS[selected]!.label}<AppIcon icon="fa6-solid:chevron-down" className={open ? 'inicio-period-chevron is-open' : 'inicio-period-chevron'} />
       </button>
       {open && (
-        <div id={id} role="listbox" aria-label="Período de lecturas" className="inicio-period-options">
+        <div id={id} role="listbox" aria-label={label} className="inicio-period-options">
           {OPTIONS.map((option, index) => (
             <div
               key={option.value}

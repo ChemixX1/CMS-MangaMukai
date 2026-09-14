@@ -30,7 +30,7 @@ function Chip({ icon, iconClass, label, active, onClick }: ChipProps) {
       ].join(' ')}
     >
       <span className="flex size-6 shrink-0 items-center justify-center">
-        <AppIcon icon={icon} className={['size-5', iconClass].join(' ')} />
+        <AppIcon icon={icon} className={['size-6', iconClass].join(' ')} />
       </span>
       <span>{label}</span>
     </button>
@@ -38,10 +38,10 @@ function Chip({ icon, iconClass, label, active, onClick }: ChipProps) {
 }
 
 const TYPE_CHIPS: { value: TypeFilter; label: string; icon: string; iconClass: string }[] = [
-  { value: 'all', label: 'Todos', icon: ICONS.filters.todos, iconClass: 'text-orange-600' },
-  { value: 'manga', label: 'Manga', icon: ICONS.filters.manga, iconClass: 'text-manga' },
-  { value: 'manhwa', label: 'Manhwa', icon: ICONS.filters.manhwa, iconClass: 'text-manhwa' },
-  { value: 'manhua', label: 'Manhua', icon: ICONS.filters.manhua, iconClass: 'text-manhua' },
+  { value: 'all', label: 'Todos', icon: ICONS.filters.todos, iconClass: 'text-[#ff5c00]' },
+  { value: 'manga', label: 'Manga', icon: ICONS.filters.manga, iconClass: 'text-[#f400e3]' },
+  { value: 'manhwa', label: 'Manhwa', icon: ICONS.filters.manhwa, iconClass: 'text-[#ac00f7]' },
+  { value: 'manhua', label: 'Manhua', icon: ICONS.filters.manhua, iconClass: 'text-[#23ed00]' },
 ]
 
 interface FilterBarProps {
@@ -67,21 +67,21 @@ export function FilterBar({ value, onChange }: FilterBarProps) {
 
       <Chip
         icon={ICONS.filters.color}
-        iconClass="text-red-600"
+        iconClass="text-[#ff0000]"
         label="Color"
         active={value.color === 'color'}
         onClick={() => onChange({ ...value, color: value.color === 'color' ? null : 'color' })}
       />
       <Chip
         icon={ICONS.filters.bn}
-        iconClass="text-white"
+        iconClass="text-black"
         label="B&N"
         active={value.color === 'bn'}
         onClick={() => onChange({ ...value, color: value.color === 'bn' ? null : 'bn' })}
       />
       <Chip
         icon={ICONS.filters.hot}
-        iconClass="text-hot"
+        iconClass="text-[#ff5c00]"
         label="HOT"
         active={value.hot}
         onClick={() => onChange({ ...value, hot: !value.hot })}

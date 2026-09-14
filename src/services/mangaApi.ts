@@ -252,3 +252,80 @@ export async function fetchCommentCount(chapterIds: number[], signal?: AbortSign
   if (!res.ok) throw new ApiError(`Error ${res.status} al consultar los comentarios`, res.status)
   return Number(res.headers.get('X-WP-Total') ?? 0)
 }
+
+// ---------- Actividad de la web (Inicio) ----------
+
+export type Audience = 'women' | 'men'
+
+/** Serie con sus vistas acumuladas (GET /popular-women|men). */
+export interface SeriesViews {
+  id: number
+  title: string
+  cover: string
+  type: MangaType
+  views: number
+  /** Número del último capítulo conocido o null si la API no lo trae. */
+  latestChapter: string | null
+}
+
+/** Capítulo recién publicado con la serie a la que pertenece (GET /latest-women|men). */
+export interface RecentChapter {
+  id: number
+  number: string
+  seriesId: number
+  seriesTitle: string
+  cover: string
+  type: MangaType
+  /** ISO local */
+  publishedAt: string
+}
+
+interface ActivityItem {
+  id: number
+  titulo: string
+  portada: string
+  tipo: string
+  totalViews?: number
+  capitulosRecientes?: { id: number; numero: string; fecha: string; published_at?: string }[]
+}
+
+interface ActivityResponse {
+  success: boolean
+  mangas: ActivityItem[]
+}
+
+/** Series más vistas de un público. El período que acepta el endpoint hoy devuelve el acumulado histórico. */
+export async function fetchPopular(audience: Audience, signal?: AbortSignal): Promise<SeriesViews[]> {
+  const d = await getJson<ActivityResponse>(`/popular-${audience}?period=week`, signal)
+  if (!d.success) throw new ApiError(`La API devolvió success=false en /popular-${audience}`)
+  return (d.mangas ?? []).map((item) => ({
+    id: item.id,
+    title: item.titulo,
+    cover: item.portada,
+    type: TYPE_MAP[item.tipo.toLowerCase()] ?? 'manga',
+    views: Number(item.totalViews ?? 0),
+    latestChapter: item.capitulosRecientes?.find((ch) => ch.id > 0)?.numero ?? null,
+  }))
+}
+
+/** Últimos capítulos publicados de un público, del más reciente al más antiguo. */
+export async function fetchLatestChapters(audience: Audience, limit: number, signal?: AbortSignal): Promise<RecentChapter[]> {
+  const d = await getJson<ActivityResponse>(`/latest-${audience}?limit=${limit}`, signal)
+  if (!d.success) throw new ApiError(`La API devolvió success=false en /latest-${audience}`)
+  return (d.mangas ?? [])
+    .flatMap((item) =>
+      (item.capitulosRecientes ?? [])
+        // Algunas series traen un capítulo vacío (id 0, número "-") cuando aún no publican.
+        .filter((ch) => ch.id > 0)
+        .map((ch) => ({
+          id: ch.id,
+          number: ch.numero,
+          seriesId: item.id,
+          seriesTitle: item.titulo,
+          cover: item.portada,
+          type: TYPE_MAP[item.tipo.toLowerCase()] ?? 'manga',
+          publishedAt: toIso(ch.published_at || ch.fecha),
+        })),
+    )
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+}
