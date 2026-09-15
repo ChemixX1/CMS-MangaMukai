@@ -15,7 +15,6 @@ interface CmsBridge {
   platform: NodeJS.Platform
   versions: { electron: string; chrome: string }
   nowPlaying(): Promise<NowPlaying | null>
-  limaWeather(): Promise<import('./data/weather').WeatherResult>
   mediaControl(action: MediaAction): Promise<boolean>
 }
 

@@ -26,10 +26,10 @@ export function IconRail() {
   const [active, setActive] = useState(RAIL_ITEMS[0].id)
 
   return (
-    <div className="relative w-24 shrink-0 bg-gradient-to-b from-white/20 to-white/10">
-      <div className="absolute top-2 right-0 h-[652px] w-[90px]">
+    <div className="relative w-20 shrink-0 bg-gradient-to-b from-white/20 to-white/10 wide:w-24">
+      <div className="absolute top-2 right-0 h-[550px] w-[76px] wide:h-[652px] wide:w-[90px]">
         <div aria-hidden className="absolute inset-0" style={SHAPE_STYLE} />
-        <div className="relative flex flex-col items-center gap-[43px] pt-[127px]">
+        <div className="relative flex flex-col items-center gap-[34px] pt-[107px] wide:gap-[43px] wide:pt-[127px]">
           {RAIL_ITEMS.map((item) => {
             const isActive = item.id === active
             return (
@@ -41,7 +41,7 @@ export function IconRail() {
                 aria-pressed={isActive}
                 onClick={() => setActive(item.id)}
                 className={[
-                  'size-12 rounded-full bg-zinc-300 transition',
+                  'size-10 rounded-full bg-zinc-300 transition wide:size-12',
                   isActive ? 'border-4 border-fuchsia-500' : 'hover:ring-2 hover:ring-fuchsia-500/50',
                 ].join(' ')}
               />

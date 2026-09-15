@@ -15,6 +15,9 @@
   --color-tag-color: #2563eb; /* blue-600 */
 
   --shadow-chip: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+
+  /* Ventanas anchas (monitor): a partir de aquí el panel lateral usa las medidas del diseño (360px). */
+  --breakpoint-wide: 100rem;
 }
 
 html,

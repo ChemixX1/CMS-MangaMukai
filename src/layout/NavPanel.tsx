@@ -23,10 +23,10 @@ const NAV_ITEMS: NavItem[] = [
 export function NavPanel() {
   return (
     <nav className="flex min-h-0 min-w-0 flex-1 flex-col bg-gradient-to-b from-white/10 to-white/5">
-      <h2 className="px-4 pt-6 pb-[18px] font-label text-sm leading-5 text-white">Explora</h2>
-      <div className="h-px w-60 bg-white/40" />
+      <h2 className="px-3 pt-6 pb-[18px] font-label text-sm leading-5 text-white wide:px-4">Explora</h2>
+      <div className="h-px w-[196px] bg-white/40 wide:w-60" />
 
-      <ul className="mt-[31px] flex min-h-0 flex-1 flex-col gap-[21px] overflow-y-auto px-4 pb-4">
+      <ul className="mt-[31px] flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-4 wide:gap-[21px] wide:px-4">
         {NAV_ITEMS.map(({ to, label, icon }) => (
           <li key={to} className="shrink-0">
             <NavLink
@@ -34,7 +34,7 @@ export function NavPanel() {
               end
               className={({ isActive }) =>
                 [
-                  'flex h-10 items-center gap-[9px] rounded-sm pl-3 text-base font-medium transition',
+                  'flex h-10 items-center gap-[9px] rounded-sm pl-3 text-[15px] font-medium transition wide:text-base',
                   isActive ? 'bg-zinc-500/40 text-white' : 'text-zinc-300 hover:bg-zinc-500/20 hover:text-white',
                 ].join(' ')
               }

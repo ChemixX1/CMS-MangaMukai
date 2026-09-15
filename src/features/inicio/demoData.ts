@@ -72,11 +72,10 @@ export const DEMO_TRAFFIC = {
   month: { groups: lastMonths(6), slots: FORTNIGHTS, values: [72, 81, 78, 94, 88, 103, 97, 118, 109, 127, 121, 139], max: 180 },
 } as const
 
-/** Cantidades del mes por canal de monetización (flujo de «Series más vistas»): usuarios suscritos, recargas y ventas. */
+/** Cantidades del mes por canal de monetización (bloques de «Series más vistas»): usuarios suscritos y recargas. */
 export const DEMO_MONETIZATION = [
-  { label: 'Suscripciones', count: 1284, unit: 'usuarios' },
-  { label: 'Monedas', count: 3560, unit: 'recargas' },
-  { label: 'Tienda', count: 412, unit: 'vendidos' },
+  { label: 'Suscripción', count: 1284, unit: 'usuarios', icon: 'fa6-solid:crown' },
+  { label: 'Recarga', count: 3560, unit: 'este mes', icon: 'fa6-solid:coins' },
 ] as const
 
 export const numberFormat = new Intl.NumberFormat('es-PE')

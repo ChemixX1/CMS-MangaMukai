@@ -3,7 +3,6 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMediaAction, mediaBridge } from './mediaBridge'
-import { getLimaWeather } from './weather'
 
 // Rutas generadas por vite-plugin-electron:
 //   dist-electron/main.js     (este archivo, ESM: no existe __dirname)
@@ -112,7 +111,6 @@ function registerSystemAudioHandler() {
 }
 
 ipcMain.handle('now-playing', () => mediaBridge.nowPlaying())
-ipcMain.handle('weather-lima', () => getLimaWeather())
 ipcMain.handle('media-control', (_event, action: unknown) =>
   isMediaAction(action) ? mediaBridge.control(action) : Promise.resolve(false),
 )

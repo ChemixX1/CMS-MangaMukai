@@ -161,8 +161,9 @@ function IntervalChart({ groups, slots, values, max, ticks, unit, dateLabel, cla
               return <rect key={index} x={from} y="0" width={to - from} height={height} fill="transparent" onPointerEnter={() => setActive(index)} onPointerDown={() => setActive(index)} />
             })}
           </svg>
+          {/* Centrado sobre el punto; junto a los bordes se abre hacia dentro para no salir del gráfico ni pisar el eje Y. */}
           {(!hideOnLeave || engaged) && (
-            <div className="inicio-chart-tooltip" style={{ left: Math.max(92, Math.min(width - 92, point.x)), top: Math.max(0, point.y - 64) }}>
+            <div className={`inicio-chart-tooltip inicio-chart-tooltip-${point.x < 100 ? 'start' : point.x > width - 100 ? 'end' : 'center'}`} style={{ left: point.x, top: Math.max(0, point.y - 64) }}>
               <strong>+{numberFormat.format(values[selected]!)} {unit}</strong>
               <span>{whenLabel(selected)}</span>
             </div>

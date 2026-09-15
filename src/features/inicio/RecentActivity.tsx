@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { numberFormat } from './demoData'
-import { MonetizationFlow } from './MonetizationFlow'
+import { MonetizationBlocks } from './MonetizationBlocks'
 import { useWebActivity } from './useWebActivity'
 
 /** «+89K»: vistas en miles (o millones con un decimal). */
@@ -45,7 +45,7 @@ export function RecentActivity() {
           <button type="button" onClick={refresh}>Reintentar</button>
         </div>
       )}
-      <MonetizationFlow />
+      <MonetizationBlocks />
     </section>
   )
 }

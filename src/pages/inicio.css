@@ -15,12 +15,14 @@
   flex-direction: column;
 }
 
-/* El panel llega hasta abajo (alineado con el reproductor); el alto sobrante se reparte 2:1 entre la fila del medio y la inferior. */
+/* El panel llena el alto de la ventana (alineado con el reproductor) sin scroll: las filas del medio y la
+   inferior se reparten el sobrante 2:1 y, en pantallas bajas, se encogen hasta sus mínimos (los gráficos se
+   dibujan en píxeles reales y siguen el tamaño de su tarjeta). Solo por debajo de ~800px de alto aparece scroll. */
 .inicio-surface {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 958px;
+  min-height: 0;
   padding: 0 16px 6px;
   border-radius: 16px;
   background: #262626;
@@ -30,20 +32,21 @@
 .inicio-heading-title { display: flex; align-items: center; gap: 18px; }
 .inicio-home-icon { width: 36px; height: 31px; }
 .inicio-heading h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1; }
-.inicio-top-row { display: grid; grid-template-columns: minmax(0, 685fr) minmax(0, 329fr); gap: 6px; }
+/* El banner ocupa tres cuartos de la fila (un poco más que los 685/1014 del diseño); el resto queda libre. */
+.inicio-top-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 .inicio-middle-row { flex: 2 1 auto; display: grid; grid-template-columns: minmax(0, 288fr) minmax(0, 726fr); gap: 6px; margin-top: 14px; }
 .inicio-bottom-row { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
 .inicio-card { min-width: 0; overflow: hidden; border: 1px solid rgb(115 115 115 / 20%); border-radius: 16px; background: #2b2b2b; }
-.inicio-middle-row > .inicio-card, .inicio-bottom-row > .inicio-card, .inicio-card.inicio-weather { background: #19191c; }
+.inicio-middle-row > .inicio-card, .inicio-bottom-row > .inicio-card { background: #19191c; }
 .inicio-card-title { margin: 0; color: #f4f4f5; font-size: 13px; font-weight: 500; line-height: 1.5; }
 .inicio-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.inicio-welcome, .inicio-weather { height: 208px; position: relative; }
+.inicio-welcome { height: 208px; position: relative; }
 .inicio-welcome { container-type: inline-size; overflow: visible; isolation: isolate; border: 2px solid #fff; border-radius: 0; background: #08080a; }
 .inicio-banner-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .inicio-banner-background img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .inicio-banner-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 28%), rgb(0 0 0 / 4%) 66%, transparent); }
 .inicio-banner-brand { position: absolute; z-index: 1; top: 50%; left: 4%; width: 57%; transform: translateY(-50%); color: #fff; }
-.inicio-banner-brand h2 { display: flex; flex-direction: column; align-items: flex-start; margin: 0; font: 400 clamp(28px, 8.2cqw, 74px)/0.9 'Russo One', var(--font-display); letter-spacing: -0.025em; transform: skewX(-11deg); text-shadow: 0 0 4px #fff, 0 0 12px rgb(255 255 255 / 75%), 0 0 25px rgb(230 225 255 / 45%); }
+.inicio-banner-brand h2 { display: flex; flex-direction: column; align-items: flex-start; margin: 0; font: 400 clamp(26px, 7.2cqw, 62px)/0.9 'Russo One', var(--font-display); letter-spacing: -0.025em; transform: skewX(-11deg); text-shadow: 0 0 4px #fff, 0 0 12px rgb(255 255 255 / 75%), 0 0 25px rgb(230 225 255 / 45%); }
 .inicio-banner-brand h2 > span { position: relative; display: block; transform: scaleX(1.13); transform-origin: left center; }
 .inicio-banner-brand h2 > span + span { margin-left: 9%; }
 .inicio-banner-character { position: absolute; z-index: 2; right: -2px; bottom: 0; height: clamp(238px, 38cqw, 290px); max-width: none; pointer-events: none; filter: drop-shadow(0 0 3px rgb(238 238 255 / 20%)) drop-shadow(0 0 12px rgb(157 147 225 / 13%)); }
@@ -53,27 +56,8 @@
 .inicio-banner-flare-left { left: -0.5em; bottom: 0.02em; }
 .inicio-text-link:hover { color: var(--inicio-accent-light); }
 
-/* Clima real de Lima (MET Norway, ver electron/weather.ts). */
-/* En ventanas anchas el texto y la nube se acercan un poco al centro (el desplazamiento crece con el ancho del panel). */
-.inicio-weather { --inicio-weather-shift: clamp(0px, (100cqw - 1080px) * 0.11, 64px); padding: 12px 20px 9px calc(20px + var(--inicio-weather-shift)); border-radius: 0; }
-.inicio-weather h2 { position: relative; z-index: 1; margin: 0; font-family: var(--font-label); font-size: 14px; font-weight: 400; white-space: nowrap; }
-.inicio-weather-description { position: relative; z-index: 1; margin: 5px 0 0; color: #a1a1aa; font-size: 12px; }
-.inicio-temperature { position: relative; z-index: 1; margin-top: 17px; display: flex; align-items: flex-start; font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -2px; }
-.inicio-temperature > span { margin: 7px 0 0 3px; font-size: 24px; letter-spacing: 0; }
-.inicio-weather-art { position: absolute; right: calc(8px + var(--inicio-weather-shift)); top: 16px; width: 150px; height: 112px; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 18%)); }
-.inicio-weather-pending { display: flex; align-items: center; justify-content: center; font-size: 60px; line-height: 1; color: rgb(255 255 255 / 8%); filter: none; }
-.inicio-forecast, .inicio-weather-status { position: absolute; bottom: 9px; left: 20px; right: 20px; border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 10px; }
-.inicio-forecast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.inicio-forecast-day { display: flex; flex-direction: column; align-items: center; height: 51px; border-radius: 6px; background: radial-gradient(ellipse at top, rgb(255 255 255 / 8%), transparent); }
-.inicio-forecast-day > span { margin-top: 2px; color: #b7b7be; font-size: 8px; text-transform: capitalize; }
-.inicio-forecast-day > svg { height: 22px; width: 29px; }
-.inicio-forecast-day > strong { font-size: 9px; font-weight: 800; line-height: 1; }
-.inicio-forecast-day small { margin-left: 1px; font-size: 6px; font-weight: 700; }
-.inicio-weather-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 61px; box-sizing: border-box; font-size: 9px; color: #b7b7be; }
-.inicio-weather-status button { border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 5px 9px; background: rgb(255 255 255 / 6%); color: #fff; font: 500 9px var(--font-sans); cursor: pointer; }
-.inicio-weather-status button:hover { border-color: var(--inicio-accent); }
 
-.inicio-catalog, .inicio-readings { min-height: 300px; display: flex; flex-direction: column; padding: 20px 20px 12px; }
+.inicio-catalog, .inicio-readings { min-height: 240px; display: flex; flex-direction: column; padding: 20px 20px 12px; }
 .inicio-rings { flex: 1 1 0px; min-height: 0; display: block; width: 100%; }
 .inicio-ring-total { fill: white; font-family: var(--font-numeric); font-size: 34px; font-weight: 500; }
 .inicio-svg-label { fill: #a1a1aa; font-family: var(--font-sans); font-size: 9px; }
@@ -106,30 +90,34 @@
 .inicio-card-stat { display: inline-flex; align-items: center; font: 400 11px/1 var(--font-label); color: var(--inicio-accent); white-space: nowrap; }
 .inicio-card-stat > svg { margin-right: 6px; }
 .inicio-card-stat > b { margin-left: 1px; font: 600 11px/1 var(--font-sans); }
-.inicio-reading-chart { flex: 1 1 0px; min-height: 190px; position: relative; margin-top: 8px; border-radius: 4px; }
+.inicio-reading-chart { flex: 1 1 0px; min-height: 130px; position: relative; margin-top: 8px; border-radius: 4px; }
 .inicio-reading-chart > svg, .inicio-bar-chart > svg, .inicio-traffic-chart > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
 .inicio-grid-line { stroke: #fff; stroke-opacity: 0.05; stroke-width: 1; }
-.inicio-chart-tooltip { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 5px; transform: translateX(-50%); padding: 9px 12px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 8px; background: rgb(62 61 67 / 96%); box-shadow: 0 5px 15px rgb(0 0 0 / 22%); pointer-events: none; white-space: nowrap; }
+.inicio-chart-tooltip { --tip-shift: -50%; position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 5px; transform: translateX(var(--tip-shift)); padding: 9px 12px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 8px; background: rgb(62 61 67 / 96%); box-shadow: 0 5px 15px rgb(0 0 0 / 22%); pointer-events: none; white-space: nowrap; }
+.inicio-chart-tooltip-start { --tip-shift: -8px; }
+.inicio-chart-tooltip-end { --tip-shift: calc(-100% + 8px); }
 .inicio-chart-tooltip strong { color: #fff; font-family: var(--font-numeric); font-size: 14px; line-height: 1; font-weight: 500; }
 .inicio-chart-tooltip span { color: #fff; font: 400 8px var(--font-sans); }
 /* Puntos de registros y media móvil: aparecen tras trazarse la línea y parpadean en oleada. */
 .inicio-chart-dot { animation: inicio-fade 0.4s ease-out both, inicio-blink 1.6s ease-in-out infinite; }
 @keyframes inicio-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
-.inicio-activity, .inicio-publications, .inicio-traffic { min-height: 256px; display: flex; flex-direction: column; padding: 16px 18px 12px; }
+.inicio-activity, .inicio-publications, .inicio-traffic { min-height: 200px; display: flex; flex-direction: column; padding: 16px 18px 12px; }
 .inicio-card-header { flex-shrink: 0; }
 .inicio-text-link { display: inline-flex; align-items: center; gap: 4px; color: var(--inicio-accent); white-space: nowrap; font-size: 8px; }
 /* Datos relevantes (ver useWebActivity.ts): las cinco portadas más vistas a todo el ancho, con el puesto
    dentro de cada una pegado a la esquina inferior izquierda (se recorta a propósito); escala con la tarjeta (cqw). */
 .inicio-activity { container-type: inline-size; }
-.inicio-top-covers { display: flex; align-items: flex-start; gap: 8px; list-style: none; margin: 0; padding: 12px 0 0; }
-/* Flujo de monetización (MonetizationFlow.tsx) al pie de la tarjeta, bajo las portadas. */
-/* El margen negativo pega el bloque de «Monetización» al borde izquierdo de la tarjeta. */
-.inicio-flow { flex-shrink: 0; height: 122px; margin: auto 0 0 -18px; }
-.inicio-flow > svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.inicio-flow-title { fill: #fff; font-family: var(--font-label); font-size: 9.5px; }
-.inicio-flow-label { fill: var(--inicio-accent); font-family: var(--font-label); font-size: 8px; }
-.inicio-flow-value { fill: #f4f4f5; font: 500 12px var(--font-numeric); }
-.inicio-flow-unit { fill: #a8a4b0; font: 400 8px var(--font-sans); }
+.inicio-top-covers { display: flex; align-items: flex-start; gap: 8px; list-style: none; margin: 0 0 6px; padding: 12px 0 0; }
+
+/* Bloques de monetización (MonetizationBlocks.tsx): rótulo pegado al borde izquierdo (margen negativo igual al
+   relleno), nodo del rayo adosado y cantidad a la derecha. */
+/* Centrados en el espacio que queda bajo las portadas (en pantallas altas hay más aire; queda repartido arriba y abajo). */
+.inicio-money { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; list-style: none; margin: auto 0 auto -18px; padding: 0; }
+.inicio-money > li { display: flex; align-items: center; height: 34px; }
+.inicio-money-block { display: flex; align-items: center; width: 176px; height: 100%; padding-left: 14px; background: linear-gradient(90deg, #2a2a2f 50%, rgb(163 83 189 / 60%)); color: #fff; font-family: var(--font-label); font-size: 9.5px; white-space: nowrap; }
+.inicio-money-node { display: flex; align-items: center; justify-content: center; width: 34px; height: 100%; background: var(--inicio-accent); color: #fff; }
+.inicio-money-value { margin-left: 12px; font: 500 14px var(--font-numeric); color: #f4f4f5; white-space: nowrap; }
+.inicio-money-value > small { margin-left: 3px; font: 400 10px var(--font-sans); color: var(--inicio-accent); }
 .inicio-top-covers > li { flex: 1 1 0; min-width: 0; max-width: 112px; }
 .inicio-top-covers a { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: #2f2f34; box-shadow: 0 4px 12px rgb(0 0 0 / 45%); }
 .inicio-top-covers a::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 70%)); }
@@ -141,7 +129,7 @@
 .inicio-activity-status { min-height: 96px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 9px; color: #b7b7be; text-align: center; }
 .inicio-activity-status button { border: 1px solid rgb(255 255 255 / 12%); border-radius: 6px; padding: 5px 9px; background: rgb(255 255 255 / 6%); color: #fff; font: 500 9px var(--font-sans); cursor: pointer; }
 .inicio-activity-status button:hover { border-color: var(--inicio-accent); }
-.inicio-bar-chart, .inicio-traffic-chart { position: relative; flex: 1 1 0px; min-height: 150px; margin-top: 7px; }
+.inicio-bar-chart, .inicio-traffic-chart { position: relative; flex: 1 1 0px; min-height: 120px; margin-top: 7px; }
 .inicio-publications-plot { border-radius: 6px; }
 .inicio-publication-value { font: 500 12px var(--font-numeric); }
 .inicio-page :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--inicio-accent); outline-offset: 4px; }
@@ -168,10 +156,16 @@
 .inicio-enter-fade { animation: inicio-fade 0.5s ease-out both; animation-delay: calc(0.9s + var(--i, 0) * 0.08s); }
 .inicio-bar-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: inicio-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.35s + var(--i) * 0.08s); }
 .inicio-top-covers > li { animation: inicio-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.4s + var(--i) * 0.08s); }
-.inicio-chart-tooltip { animation: inicio-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s both; }
-.inicio-flow rect, .inicio-flow text { animation: inicio-fade 0.5s ease-out 0.5s both; }
+@keyframes inicio-tip-pop { from { opacity: 0; transform: translateX(var(--tip-shift)) scale(0.7); } to { opacity: 1; transform: translateX(var(--tip-shift)); } }
+.inicio-chart-tooltip { animation: inicio-tip-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s both; }
+.inicio-money > li { animation: inicio-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.55s + var(--i) * 0.1s); }
 @media (prefers-reduced-motion: reduce) {
   .inicio-page *, .inicio-page *::before, .inicio-page *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+/* Pantallas bajas (portátiles): encabezado más compacto para que todo quepa sin scroll. */
+@media (max-height: 940px) {
+  .inicio-heading { height: 82px; padding-bottom: 8px; }
 }
 
 /* La ventana de escritorio admite desde 1200px. Se conserva el orden del diseño
@@ -183,12 +177,13 @@
   .inicio-home-icon { width: 30px; height: 26px; }
   .inicio-svg-axis { font-size: 8.5px; }
   .inicio-traffic-chart .inicio-svg-axis { font-size: 7.5px; }
-  .inicio-top-row { grid-template-columns: minmax(0, 1fr) 320px; }
   .inicio-middle-row { grid-template-columns: 250px minmax(0, 1fr); }
   .inicio-banner-character { width: 52%; height: 238px; object-fit: cover; object-position: right; mask-image: linear-gradient(90deg, transparent, #000 18%); }
   .inicio-banner-brand { left: 4%; width: 58%; }
   .inicio-activity, .inicio-publications, .inicio-traffic { padding-left: 12px; padding-right: 12px; }
-  .inicio-flow { margin-left: -12px; }
+  .inicio-money { margin-left: -12px; }
+  .inicio-money-block { width: 104px; padding-left: 10px; font-size: 8px; }
+  .inicio-money-value { font-size: 11px; }
   .inicio-card-title { font-size: 11px; }
 }
 

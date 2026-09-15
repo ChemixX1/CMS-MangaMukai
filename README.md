@@ -43,6 +43,9 @@ sondea cada 2 s, así que aparece al instante. Sin carátula por ahora.
 
 Sin marco clásico (`titleBarStyle: 'hidden'` + `titleBarOverlay`): la barra superior del diseño (48px, neutral-800)
 es la barra de título, se arrastra desde ella y los controles de Windows se dibujan encima, a la derecha.
+El panel lateral (riel + navegación) mide 360px del diseño solo en ventanas anchas (breakpoint propio `wide`,
+≥1600px, definido en `src/index.css`); en portátiles baja a 300px (riel de 80px, botones de 40px, navegación a
+15px) para dejar más sitio al contenido.
 Para comprobar la app sin abrirla a mano: `CMS_SCREENSHOT=captura.png npx electron .` renderiza en una ventana oculta,
 guarda una captura y sale; `CMS_ROUTE=/mangas/34523` abre directamente esa ruta, `CMS_WINDOW=1920x1080` fija el tamaño
 y `CMS_SCREENSHOT_DELAY` (ms) espera a la API. `CMS_EVAL=<expresión JS>` se evalúa en la página antes de capturar
@@ -53,12 +56,12 @@ y `CMS_SCREENSHOT_DELAY` (ms) espera a la API. `CMS_EVAL=<expresión JS>` se eva
 ```
 src/
   assets/            imágenes y vectores usados por la app
-  data/              tipos del dominio (Manga, etiquetas, formatos) y del clima (weather.ts)
+  data/              tipos del dominio (Manga, etiquetas, formatos)
   icons.ts           ids de Iconify usados en toda la app
   layout/            AppShell, IconRail, NavPanel, MusicPlayer, TopBar
   features/mangas/   FilterBar, SearchBar, SortControls, MangaCard, Pagination, useCatalog
   services/          mangaApi.ts — cliente de la API REST de WordPress (mangamukai/v1)
-  features/inicio/   gráficos SVG, selector, clima de Lima y datos de diseño del dashboard
+  features/inicio/   gráficos SVG, selector, series más vistas y datos de diseño del dashboard
   pages/             InicioPage, MangasPage, MangaDetailPage y páginas provisionales
 Assets/              material original (Figma, imágenes fuente)
 Assets/figma/        especificación extraída del diseño
@@ -75,7 +78,7 @@ Tokens y medidas extraídos en `Assets/figma/mangas-spec.md`.
 
 La app abre en `#/inicio`. `src/pages/InicioPage.tsx` conserva la composición del diseño de 1440×1025:
 panel principal neutral-800, tarjetas de gráficos en #19191c con borde y radio de 16px, título Audiowide con el torii,
-bienvenida, clima de Lima y las tres filas de tarjetas. Reutiliza `AppShell` para mantener los paneles,
+banner a tres cuartos de la fila (el resto queda libre; el bloque del clima se retiró el 15-09-2026) y las dos filas de tarjetas. Reutiliza `AppShell` para mantener los paneles,
 la navegación, la barra superior y el reproductor. El JSX original se conserva íntegro en
 `Assets/figma/inicio-original.txt`; `src/pages/inicio.css` adapta las medidas al ancho de la ventana y
 define el acento morado (`--inicio-accent*`) que comparten gráficos, enlaces y el selector.
@@ -84,7 +87,7 @@ El banner usa copias de las imágenes entregadas en la raíz: `src/assets/home-b
 `src/assets/home-banner-character.png`. Conserva la transparencia original del personaje para dejarlo salir
 por encima del marco blanco de 2px, con esquinas rectas. El rótulo «MANGA MUKAI» usa Russo One local,
 inclinación, brillo blanco (sin contorno) y dos destellos CSS anclados a las letras; en ventanas estrechas el
-rótulo se reduce (8.2cqw, tope 74px) (arriba a la derecha de MANGA y abajo a la
+rótulo escala con el banner (7.2cqw, tope 62px) (arriba a la derecha de MANGA y abajo a la
 izquierda de MUKAI, como en la referencia). La fuente es una aproximación al estilo de la referencia, no una
 identificación de su tipografía original. Fuente y licencia:
 [Google Fonts / Russo One](https://github.com/google/fonts/tree/main/ofl/russoone), `public/licenses/RussoOne-OFL.txt`.
@@ -98,15 +101,18 @@ una segunda línea de media móvil de tres tramos calculada sobre la misma serie
 (ejes en Michroma), sin relleno bajo la curva y con puntos parpadeantes sobre ambas líneas. Registros y tráfico
 comparten `IntervalChart` (DashboardCharts.tsx): cada etiqueta del eje X marca el inicio de su grupo (día o mes),
 el primer tramo cae justo sobre ella y el resto avanza hacia la siguiente; el último grupo se comprime hasta el
-final de la cuadrícula. Tráfico tiene su propio selector Semanal/Mensual (semana en curso o quincenas). Tooltip gris de dos líneas («+52 registros» / «Lunes 14 de setiembre» en el punto que cae sobre el día y
+final de la cuadrícula. Tráfico tiene su propio selector Semanal/Mensual (semana en curso o quincenas). Tooltip gris de dos líneas, centrado sobre el punto (junto a los bordes se abre hacia dentro para no salir del gráfico), («+52 registros» / «Lunes 14 de setiembre» en el punto que cae sobre el día y
 «…/24H» en el intermedio; en mensual «Julio del 2026» y «…/2.ª quincena»; «+155 visitantes» en tráfico), por hover
 o flechas ← →; en Registros
 queda siempre visible y en Tráfico solo mientras el puntero (o el foco) está sobre el gráfico. Las fechas salen de
 la semana y los meses en curso (`weekDayLabel`, `monthLabel`). Publicaciones lleva su eje X en Michroma.
 Publicaciones dibuja los últimos seis meses hasta el actual (etiquetas de mes según `es-PE`, p. ej. «Set») con
 columnas en degradado, línea de evolución y valor por mes. Los tres gráficos se dibujan en píxeles reales del
-contenedor (`useElementSize.ts`: medida al montar + ResizeObserver) para que textos y trazos no se estiren, y la
-fila del medio absorbe el alto sobrante para que el panel llegue hasta abajo, repartido 2:1 entre la fila del medio (mín. 300px) y la inferior (mín. 256px).
+contenedor (`useElementSize.ts`: medida al montar + ResizeObserver) para que textos y trazos no se estiren. El
+panel llena el alto real de la ventana sin scroll: el sobrante se reparte 2:1 entre la fila del medio (mín. 240px) y la
+inferior (mín. 200px), y en pantallas bajas las tarjetas se encogen hasta esos mínimos (encabezado de 82px por debajo
+de 940px de alto; los bloques de monetización fijos en 78px). Comprobado sin scroll a 1440×900, 1536×864, 1440×1025
+y 1920×1080; solo aparece scroll por debajo de ~830px de alto de ventana.
 El selector Semanal/Mensual (`PeriodSelect.tsx`, menú propio en lugar del nativo de Windows) actualiza los valores,
 la comparación y las etiquetas. Las métricas de registros, biblioteca, publicaciones y tráfico siguen siendo
 datos de diseño en `src/features/inicio/demoData.ts`, pendientes de conectar a estadísticas.
@@ -116,28 +122,15 @@ portadas más vistas a todo el ancho, con el puesto dentro de cada una pegado a 
 (recortado a propósito, sin contenedor),
 combinando `GET /popular-women` y `/popular-men` (campo `totalViews`, acumulado histórico); el número escala con el
 ancho de la tarjeta (`cqw`), cada portada enlaza a la ficha de la serie y junto al título se suma «+89K vistas».
-Al pie va el flujo de monetización (`MonetizationFlow.tsx`, datos de diseño en `DEMO_MONETIZATION`): bloque
-«Monetización» pegado al borde izquierdo de la tarjeta (margen negativo igual al relleno), nodo del rayo adosado
-con la misma altura y tres cintas curvas hacia Suscripciones (usuarios suscritos), Monedas (recargas) y Tienda
-(productos vendidos), sin importes; en tarjetas estrechas oculta las pastillas y el bloque del título. Se renueva al volver a la ventana si pasaron más de 5 min.
-`fetchLatestChapters` (`/latest-*`) queda disponible en `mangaApi.ts` aunque la tarjeta ya no lo muestra. La API no expone datos de cuentas ni vistas
-por capítulo (solo por serie), así que esos datos no aparecen hasta que WordPress publique un endpoint.
+Al pie van los bloques de monetización (`MonetizationBlocks.tsx`, datos de diseño en `DEMO_MONETIZATION`): una fila
+por canal (Suscripciones, Recargas) con el rótulo pegado al borde izquierdo de la tarjeta (margen negativo igual al
+relleno), el nodo del rayo adosado y la cantidad del mes a la derecha, sin importes.
 
 Al entrar a Inicio todo se anima (`inicio.css`, bloque «Animaciones de entrada»): las tarjetas suben en cascada,
-los anillos de Biblioteca giran y se trazan uno tras otro, las líneas de Registros/Tráfico y las cintas de
-Monetización se dibujan (`pathLength="1"` + `stroke-dashoffset`), las columnas crecen y las portadas aparecen
+los anillos de Biblioteca giran y se trazan uno tras otro, las líneas de Registros/Tráfico se dibujan (`pathLength="1"` + `stroke-dashoffset`), las columnas crecen y las portadas aparecen
 escalonadas (`--i`). Se repite en cada visita porque la ruta vuelve a montar los componentes, y se desactiva con
 `prefers-reduced-motion`. Para revisarla en captura: `CMS_EVAL` con `document.getAnimations()` pausadas en un
 `currentTime` concreto.
-
-El clima de Lima es real: `electron/weather.ts` consulta MET Norway (Locationforecast 2.0, CC BY 4.0)
-desde el proceso principal con `User-Agent` propio, `If-Modified-Since` y caché según `Expires`, y lo expone
-al renderer como `window.cms.limaWeather()`. `useLimaWeather.ts` refresca cada 15 min, al volver la ventana
-al frente o al recuperar la conexión; `WeatherPanel.tsx` muestra la temperatura prevista para la hora más
-cercana, el estado (icono según cielo/lluvia/niebla, día/noche) y la máxima prevista de los cinco días
-siguientes (la mínima queda en el tooltip). El crédito a MET Norway que exige la licencia va en el tooltip
-de la descripción, no como texto visible. Si la API falla se conserva la última previsión válida o se
-ofrece reintentar.
 
 ## API
 

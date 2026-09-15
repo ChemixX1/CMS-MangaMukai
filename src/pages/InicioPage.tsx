@@ -6,7 +6,6 @@ import toriiIcon from '@/assets/torii.svg'
 import { CatalogRings, PublicationsChart, RegistrationsChart, TrafficChart } from '@/features/inicio/DashboardCharts'
 import { DEMO_CATALOG, DEMO_REGISTRATIONS, type RegistrationPeriod } from '@/features/inicio/demoData'
 import { PeriodSelect } from '@/features/inicio/PeriodSelect'
-import { WeatherPanel } from '@/features/inicio/WeatherPanel'
 import { RecentActivity } from '@/features/inicio/RecentActivity'
 import './inicio.css'
 
@@ -43,8 +42,6 @@ export function InicioPage() {
             </div>
             <img src={bannerCharacter} alt="" className="inicio-banner-character" />
           </section>
-
-          <WeatherPanel />
         </div>
 
         <div className="inicio-middle-row">

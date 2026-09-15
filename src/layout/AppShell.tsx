@@ -7,7 +7,8 @@ import { TopBar } from './TopBar'
 export function AppShell() {
   return (
     <div className="relative flex min-h-screen bg-black text-white">
-      <aside className="relative sticky top-0 z-10 flex h-screen w-[360px] shrink-0 flex-col overflow-hidden">
+      {/* 300px en portátiles (< 1600px de ventana), 360px del diseño en monitores anchos. */}
+      <aside className="relative sticky top-0 z-10 flex h-screen w-[300px] shrink-0 flex-col overflow-hidden wide:w-[360px]">
         {/* Franja superior arrastrable: continúa la barra de título de la ventana sobre el sidebar */}
         <div aria-hidden className="absolute inset-x-0 top-0 z-20 h-12 [-webkit-app-region:drag]" />
         {/* Glow radial fucsia de la esquina superior izquierda (del diseño) */}
